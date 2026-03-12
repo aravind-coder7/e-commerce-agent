@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Return Intelligence AI - Enterprise Edition</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="ambient-background">
+        <div class="glow-sphere type-primary"></div>
+        <div class="glow-sphere type-secondary"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="brand">
+                <div class="brand-logo">
+                    <i class="ph-fill ph-target"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>E-Commerce Agent</h2>
+                    <span>Enterprise Analytics</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i class="ph ph-magnifying-glass"></i>
+                    Analyze Product
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="ph ph-chart-line-up"></i>
+                    Trend Reports
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="ph ph-chart-pie-slice"></i>
+                    Market Overview
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="ph ph-gear"></i>
+                    Settings
+                </a>
+            </nav>
+
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Seller+Account&background=0D8ABC&color=fff" alt="User Profile" class="avatar">
+                <div class="user-info">
+                    <span class="user-name">Seller Account</span>
+                    <span class="user-plan">Pro Tier</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Product Analysis Sandbox</h1>
+                    <p>Uncover hidden return patterns using NLP & Semantic Clustering</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon" aria-label="Notifications"><i class="ph ph-bell"></i></button>
+                    <button class="btn-icon" aria-label="Help"><i class="ph ph-question"></i></button>
+                    <button class="btn-secondary"><i class="ph ph-download-simple"></i> Export PDF</button>
+                </div>
+            </header>
+
+            <div class="content-scroll">
+                <!-- Input Section -->
+                <section class="analysis-launcher glass-panel">
+                    <div class="launcher-icon">
+                        <i class="ph-fill ph-robot"></i>
+                    </div>
+                    <form id="analyze-form" class="launcher-form">
+                        <div class="input-wrapper">
+                            <label for="product-url">Target Product URL</label>
+                            <div class="input-group">
+                                <span class="input-prefix"><i class="ph ph-link"></i></span>
+                                <input type="url" id="product-url" placeholder="Paste Amazon or Flipkart URL here (e.g., https://amazon.in/dp/...)" required autocomplete="off">
+                                <button type="submit" class="btn-primary">
+                                    <span>Initialize Engine</span>
+                                    <i class="ph ph-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Processing Overlay / State -->
+                <section id="processing-state" class="processing-state hidden">
+                    <div class="processing-card glass-panel">
+                        <div class="processing-header">
+                            <div class="spinner-ring"></div>
+                            <h3>Neural Analysis in Progress</h3>
+                            <span class="timer" id="processing-timer">00:00</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-bar" id="progress-bar"></div>
+                        </div>
+                        <ul class="processing-steps" id="processing-steps">
+                            <!-- Injected by JS -->
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Dashboard Report Container -->
+                <section id="dashboard-report" class="dashboard-report hidden">
+                    <!-- Target for JS Injection -->
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Dashboard Template (Stored in HTML for cleaner JS, cloned when needed) -->
+    <template id="report-template">
+        <div class="fade-in-up">
+            <!-- Top Metrics Row -->
+            <div class="metrics-grid">
+                <div class="metric-card glass-panel">
+                    <div class="metric-header">
+                        <span class="metric-title">Health Score</span>
+                        <div class="metric-icon health"><i class="ph-fill ph-heartbeat"></i></div>
+                    </div>
+                    <div class="metric-body">
+                        <div class="metric-value warning">68<span class="metric-sub">/100</span></div>
+                        <div class="metric-trend negative"><i class="ph ph-trend-down"></i> -12pts vs Category Avg</div>
+                    </div>
+                </div>
+                
+                <div class="metric-card glass-panel">
+                    <div class="metric-header">
+                        <span class="metric-title">Return Risk Level</span>
+                        <div class="metric-icon risk"><i class="ph-fill ph-warning-circle"></i></div>
+                    </div>
+                    <div class="metric-body">
+                        <div class="metric-value danger">High</div>
+                        <div class="metric-trend neutral">Est. 28% Return Rate</div>
+                    </div>
+                </div>
+
+                <div class="metric-card glass-panel">
+                    <div class="metric-header">
+                        <span class="metric-title">Analyzed Reviews</span>
+                        <div class="metric-icon reviews"><i class="ph-fill ph-chats"></i></div>
+                    </div>
+                    <div class="metric-body">
+                        <div class="metric-value">1,420</div>
+                        <div class="metric-trend positive"><i class="ph ph-check-circle"></i> High Statistical Confidence</div>
+                    </div>
+                </div>
+
+                <div class="metric-card glass-panel">
+                    <div class="metric-header">
+                        <span class="metric-title">Negative Sentiment</span>
+                        <div class="metric-icon sentiment"><i class="ph-fill ph-smiley-sad"></i></div>
+                    </div>
+                    <div class="metric-body">
+                        <div class="metric-value danger">22.4%</div>
+                        <div class="metric-trend negative"><i class="ph ph-trend-up"></i> +4.1% last 30 days</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Layout Grid -->
+            <div class="report-main-grid">
+                
+                <!-- Left Column: Issues -->
+                <div class="column-primary">
+                    <div class="panel glass-panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Detected Semantic Clusters</h2>
+                            <button class="btn-text">View Raw Data <i class="ph ph-arrow-right"></i></button>
+                        </div>
+                        
+                        <div class="issues-list">
+                            <!-- Issue 1 -->
+                            <div class="issue-item severity-critical">
+                                <div class="issue-rank">01</div>
+                                <div class="issue-content">
+                                    <div class="issue-header">
+                                        <h3>Color Mismatch & Fading</h3>
+                                        <div class="badge-group">
+                                            <span class="badge danger">Critical Fix Required</span>
+                                            <span class="badge neutral">38% Frequency</span>
+                                        </div>
+                                    </div>
+                                    <div class="issue-details">
+                                        <div class="insight-box">
+                                            <i class="ph-fill ph-lightbulb"></i>
+                                            <p><strong>Root Cause Inference:</strong> Product images are overly saturated. Users reporting severe dye washing out after first cycle.</p>
+                                        </div>
+                                        <div class="evidence-box">
+                                            <div class="quote">"The Navy Blue looks completely different... washed it once and it turned charcoal grey."</div>
+                                        </div>
+                                    </div>
+                                    <div class="action-bar">
+                                        <span class="action-label">Recommended Action:</span>
+                                        <p>Replace studio lighting photos with natural light shots. Enforce pre-wash standards with manufacturer.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Issue 2 -->
+                            <div class="issue-item severity-high">
+                                <div class="issue-rank">02</div>
+                                <div class="issue-content">
+                                    <div class="issue-header">
+                                        <h3>Sizing & Fit Inconsistencies</h3>
+                                        <div class="badge-group">
+                                            <span class="badge warning">High Priority</span>
+                                            <span class="badge neutral">29% Frequency</span>
+                                        </div>
+                                    </div>
+                                    <div class="issue-details">
+                                        <div class="insight-box">
+                                            <i class="ph-fill ph-lightbulb"></i>
+                                            <p><strong>Root Cause Inference:</strong> "Slim Fit" terminology in title is clashing with generic size chart provided by marketplace.</p>
+                                        </div>
+                                        <div class="evidence-box">
+                                            <div class="quote">"I ordered a Large but it fits like a tight Medium. Shoulders are too narrow."</div>
+                                        </div>
+                                    </div>
+                                    <div class="action-bar">
+                                        <span class="action-label">Recommended Action:</span>
+                                        <p>Upload a custom size chart image with exact chest/shoulder measurements. Advise "Size up for comfort."</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Charts & Mismatches -->
+                <div class="column-secondary">
+                    
+                    <!-- Chart Panel -->
+                    <div class="panel glass-panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Complaint Distribution</h2>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="distributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Mismatch Panel -->
+                    <div class="panel glass-panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Listing Reality Gap</h2>
+                        </div>
+                        <div class="mismatch-list">
+                            <div class="mismatch-item">
+                                <div class="mismatch-icon"><i class="ph-fill ph-image"></i></div>
+                                <div class="mismatch-text">
+                                    <h4>Visual Discrepancy</h4>
+                                    <p>Listing images are ~20% more saturated than physical product.</p>
+                                </div>
+                            </div>
+                            <div class="mismatch-item">
+                                <div class="mismatch-icon"><i class="ph-fill ph-text-aa"></i></div>
+                                <div class="mismatch-text">
+                                    <h4>Copywriting Conflict</h4>
+                                    <p>Description states "Anti-Shrink", but 15% of complaints cite shrinking.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
